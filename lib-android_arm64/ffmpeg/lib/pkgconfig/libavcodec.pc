@@ -1,0 +1,14 @@
+prefix=/home/dadw/ffmpeg-android-maker-2.12/build/ffmpeg/arm64-v8a
+exec_prefix=${prefix}
+libdir=/home/dadw/ffmpeg-android-maker-2.12/build/ffmpeg/arm64-v8a/lib
+includedir=/home/dadw/ffmpeg-android-maker-2.12/build/ffmpeg/arm64-v8a/include
+
+Name: libavcodec
+Description: FFmpeg codec library
+Version: 61.19.100
+Requires: 
+Requires.private: libswresample >= 5.3.100, libavutil >= 59.39.100
+Conflicts:
+Libs: -L${libdir}  -lavcodec 
+Libs.private: -L/home/dadw/ffmpeg-android-maker-2.12/build/external/arm64-v8a/lib -lvpx -lm -L/home/dadw/ffmpeg-android-maker-2.12/build/external/arm64-v8a/lib -lvpx -lm -L/home/dadw/ffmpeg-android-maker-2.12/build/external/arm64-v8a/lib -lvpx -lm -L/home/dadw/ffmpeg-android-maker-2.12/build/external/arm64-v8a/lib -lvpx -lm -pthread -lm -latomic -L/home/dadw/ffmpeg-android-maker-2.12/build/external/arm64-v8a/lib -laom -lmp3lame -lm -L/home/dadw/ffmpeg-android-maker-2.12/build/external/arm64-v8a/lib -lopus -L/home/dadw/ffmpeg-android-maker-2.12/build/external/arm64-v8a/lib -lspeex -ltwolame -L/home/dadw/ffmpeg-android-maker-2.12/build/external/arm64-v8a/lib -lx264 -lm -L/home/dadw/ffmpeg-android-maker-2.12/build/external/arm64-v8a/lib -lx265 -lz
+Cflags: -I${includedir}
