@@ -124,7 +124,8 @@ add_library(${CMAKE_PROJECT_NAME} SHARED
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     ./includes
     ./3rdparty/glm
-    ./3rdparty/xxhash)
+    ./3rdparty/xxhash
+    /home/codespace/android-sdk/ndk/26.3.11579264/sources/third_party/vulkan/src/include)
 target_include_directories(${CMAKE_PROJECT_NAME} PUBLIC ${CMAKE_SOURCE_DIR}/include)
 
 target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE

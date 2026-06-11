@@ -352,7 +352,7 @@ option(WITH_MATERIALX           "Enable MaterialX Support" OFF)
 
 # 3D format support
 # Disable opencollada when we don't have precompiled libs
-option(WITH_OPENCOLLADA   "Enable OpenCollada Support (http://www.opencollada.org)" ON)
+option(WITH_OPENCOLLADA   "Enable OpenCollada Support (http://www.opencollada.org)" OFF)
 option(WITH_IO_WAVEFRONT_OBJ  "Enable Wavefront-OBJ 3D file format support (*.obj)" ON)
 option(WITH_IO_PLY            "Enable PLY 3D file format support (*.ply)" ON)
 option(WITH_IO_STL            "Enable STL 3D file format support (*.stl)" ON)
@@ -599,11 +599,11 @@ if((UNIX AND NOT APPLE) OR (CMAKE_GENERATOR MATCHES "^Visual Studio.+"))
 endif()
 
 option(WITH_BOOST "Enable features depending on boost" ON)
-SET(OPENAL_INCLUDE_DIR /home/draker/Blender-Android-MonoRepo/lib-android_arm64/OpenAL/include/openal-soft-master/include/AL/)
-SET(OPENAL_LIBRARY /home/draker/Blender-Android-MonoRepo/lib-android_arm64/OpenAL/lib/libopenal.so OpenSLES)
+SET(OPENAL_INCLUDE_DIR /workspaces/Oblender/lib-android_arm64/OpenAL/include/openal-soft-master/include/AL/)
+SET(OPENAL_LIBRARY /workspaces/Oblender/lib-android_arm64/OpenAL/lib/libopenal.so OpenSLES)
 SET(OPENAL_FOUND ON)
-SET(Boost_INCLUDE_DIR /home/draker/Blender-Android-MonoRepo/lib-android_arm64/boost/boost_1_71_0/)
-SET(BOOST_INCLUDE_DIR /home/draker/Blender-Android-MonoRepo/lib-android_arm64/boost/boost_1_71_0/)
+SET(Boost_INCLUDE_DIR /workspaces/Oblender/lib-android_arm64/boost/boost_1_71_0/)
+SET(BOOST_INCLUDE_DIR /workspaces/Oblender/lib-android_arm64/boost/boost_1_71_0/)
 option(WITH_TBB   "Enable multithreading. TBB is also required for features such as Cycles, OpenVDB and USD" ON)
 
 # TBB malloc is only supported on for windows currently

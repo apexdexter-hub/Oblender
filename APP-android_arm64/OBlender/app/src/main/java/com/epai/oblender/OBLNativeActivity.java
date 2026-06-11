@@ -66,6 +66,7 @@ public class OBLNativeActivity extends NativeActivity
         implements WindowGLSurfaceViewListener,GodotRenderView {
     private final String TAG="OBLNativeActivity";
     static {
+        System.loadLibrary("mobileglues");
         System.loadLibrary("blender");
     }
 

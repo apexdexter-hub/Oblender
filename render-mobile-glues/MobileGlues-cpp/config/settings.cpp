@@ -20,9 +20,9 @@ void init_settings() {
 #if defined(__APPLE__)
     global_settings.angle = AngleMode::Disabled;
     global_settings.ignore_error = IgnoreErrorLevel::Partial;
-    global_settings.ext_compute_shader = true;
-    global_settings.max_glsl_cache_size = 128 * 1024 * 1024;
-    global_settings.multidraw_mode = multidraw_mode_t::PreferBaseVertex;
+    global_settings.ext_compute_shader = false;
+    global_settings.max_glsl_cache_size = 30 * 1024 * 1024;
+    global_settings.multidraw_mode = multidraw_mode_t::DrawElements;
     global_settings.angle_depth_clear_fix_mode = AngleDepthClearFixMode::Disabled;
     global_settings.ext_direct_state_access = true;
     global_settings.custom_gl_version = {0, 0, 0}; // will go default
@@ -43,9 +43,9 @@ void init_settings() {
         success ? static_cast<AngleConfig>(config_get_int("enableANGLE")) : AngleConfig::DisableIfPossible;
     NoErrorConfig noErrorConfig =
         success ? static_cast<NoErrorConfig>(config_get_int("enableNoError")) : NoErrorConfig::Auto;
-    bool enableExtComputeShader = success ? (config_get_int("enableExtComputeShader") > 0) : true;
+    bool enableExtComputeShader = true; // Forced by user
     bool enableExtTimerQuery = success ? (config_get_int("enableExtTimerQuery") > 0) : false;
-    bool enableExtDirectStateAccess = success ? (config_get_int("enableExtDirectStateAccess") > 0) : true;
+    bool enableExtDirectStateAccess = true; // Forced by user (DSA)
     AngleDepthClearFixMode angleDepthClearFixMode =
         success ? static_cast<AngleDepthClearFixMode>(config_get_int("angleDepthClearFixMode"))
                 : AngleDepthClearFixMode::Disabled;
@@ -59,10 +59,7 @@ void init_settings() {
         customGLVersionInt = 0;
     }
 
-    size_t maxGlslCacheSize = 0;
-    if (config_get_int("maxGlslCacheSize") > 0) {
-        maxGlslCacheSize = success ? config_get_int("maxGlslCacheSize") * 1024 * 1024 : 0;
-    }
+    size_t maxGlslCacheSize = 128 * 1024 * 1024; // Forced 128MB by user
 
     if (static_cast<int>(angleConfig) < 0 || static_cast<int>(angleConfig) > 3) {
         angleConfig = AngleConfig::EnableIfPossible;
@@ -109,10 +106,10 @@ void init_settings() {
         LOG_V("Unsupported launcher detected, force using default config.")
         angleConfig = AngleConfig::DisableIfPossible;
         noErrorConfig = NoErrorConfig::Auto;
-        enableExtComputeShader = true;
+        enableExtComputeShader = false;
         enableExtTimerQuery = true;
         enableExtDirectStateAccess = true;
-        maxGlslCacheSize = 128 * 1024 * 1024;
+        maxGlslCacheSize = 0;
         angleDepthClearFixMode = AngleDepthClearFixMode::Disabled;
         fsr1Setting = FSR1_Quality_Preset::Disabled;
         hideMGEnvLevel = HideMGEnvLevel::Disabled;
@@ -227,16 +224,9 @@ void init_settings() {
 }
 
 void set_multidraw_setting() { // should be called after init_gles_target()
-    multidraw_mode_t multidrawMode = static_cast<multidraw_mode_t>(config_get_int("multidrawMode"));
-    if (static_cast<int>(multidrawMode) == -1) {
-        multidrawMode = multidraw_mode_t::Auto;
-    }
-    if (static_cast<int>(multidrawMode) < 0 ||
-        static_cast<int>(multidrawMode) >= static_cast<int>(multidraw_mode_t::MaxValue)) {
-        multidrawMode = multidraw_mode_t::Auto;
-    }
-    global_settings.multidraw_mode = multidrawMode;
-    std::string draw_mode_str;
+    global_settings.multidraw_mode = multidraw_mode_t::Compute; // Forced by user
+    
+    std::string draw_mode_str = "Compute";
     switch (global_settings.multidraw_mode) {
     case multidraw_mode_t::PreferIndirect:
         draw_mode_str = "Indirect";
